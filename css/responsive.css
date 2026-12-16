@@ -1,0 +1,98 @@
+
+/* =====================================
+   TABLET RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 45px 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    main.container {
+        width: calc(100% - 24px);
+        padding: 18px;
+        margin: 25px auto;
+    }
+
+    .weather-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .footer-content {
+        text-align: center;
+    }
+
+    .footer-about {
+        max-width: 100%;
+    }
+
+    .footer-navigation,
+    .footer-info {
+        align-items: center;
+    }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 576px) {
+    .hero {
+        padding: 35px 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    main.container {
+        width: calc(100% - 20px);
+        padding: 14px;
+        margin: 20px auto;
+    }
+
+    .weather-section h2 {
+        font-size: 21px;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    #weatherResult {
+        padding: 14px;
+    }
+
+    #weatherResult h1 {
+        font-size: 40px;
+    }
+
+    .extra-section h3 {
+        font-size: 20px;
+    }
+
+    .footer {
+        padding: 25px 15px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .favourite-city-btn,
+    .history-city-btn {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+}
