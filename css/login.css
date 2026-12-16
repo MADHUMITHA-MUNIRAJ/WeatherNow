@@ -1,0 +1,137 @@
+:root {
+    --primary: #687de0;
+    --primary-dark: #4e5fc0;
+    --heading: #5265a8;
+    --text: #333;
+    --muted: #666;
+    --border: #ddd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 38px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.brand {
+    display: block;
+    margin-bottom: 25px;
+    color: var(--heading);
+    text-align: center;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.login-card h1 {
+    margin-bottom: 8px;
+    text-align: center;
+    color: var(--heading);
+    font-size: 28px;
+}
+
+.subtitle {
+    margin-bottom: 28px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.form-label {
+    font-weight: 700;
+}
+
+.form-control {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(104, 125, 224, 0.12);
+}
+
+.message {
+    min-height: 20px;
+    margin-bottom: 8px;
+    color: #d93025;
+    font-size: 14px;
+}
+
+.login-button {
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.login-button:hover {
+    background: var(--primary-dark);
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.login-options a,
+.signup-link a {
+    color: var(--heading);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-options a:hover,
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+.signup-link {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-options {
+        flex-wrap: wrap;
+        font-size: 13px;
+    }
+}
