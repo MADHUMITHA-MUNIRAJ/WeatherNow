@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherNow - Weather Forecast</title>
+
+  <!-- LOGIN PROTECTION -->
+  <script>
+    const isLoggedIn =
+      localStorage.getItem("isLoggedIn") === "true" ||
+      sessionStorage.getItem("isLoggedIn") === "true";
+
+    if (!isLoggedIn) {
+      window.location.replace("login.html");
+    }
+  </script>
+
+  <!-- BOOTSTRAP CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- BOOTSTRAP ICONS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- CUSTOM CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="#home">
+        <i class="bi bi-cloud-sun-fill text-primary"></i>
+        WeatherNow
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu"
+        aria-controls="navbarMenu"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#weather">Weather</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#favourites">Favourites</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold" href="#history">History</a>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="nav-link text-danger fw-bold" href="#" id="logoutBtn">
+              <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero py-5" id="home">
+    <div class="container text-center py-5">
+      <h1 class="display-4 fw-bold">Welcome to WeatherNow</h1>
+      <p class="lead mt-3">
+        Get weather updates for your favourite cities.
+        Stay informed wherever you go.
+      </p>
+      <a href="#weather" class="btn btn-light btn-lg fw-bold mt-3">
+        <i class="bi bi-cloud-sun"></i> Check Weather
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container my-5">
+    <!-- WEATHER SECTION -->
+    <section class="weather-section text-center mb-5" id="weather">
+      <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-3 p-md-5">
+          <h2 class="fw-bold mb-3">
+            <i class="bi bi-cloud-sun text-primary"></i>
+            Check Your City Weather
+          </h2>
+
+          <p class="text-muted mb-4">
+            Enter your city name to get the latest weather information.
+          </p>
+
+          <!-- SEARCH AREA -->
+          <div class="search-area row justify-content-center g-2 mb-4">
+            <div class="col-12 col-md-8">
+              <div class="search-container">
+                <input
+                  type="text"
+                  id="cityInput"
+                  class="form-control form-control-lg"
+                  placeholder="Enter city name..."
+                  autocomplete="off"
+                />
+                <div class="suggestions" id="suggestions"></div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-auto">
+              <button id="searchBtn" class="btn btn-primary btn-lg w-100">
+                <i class="bi bi-search"></i> Search
+              </button>
+            </div>
+          </div>
+
+          <!-- WEATHER RESULT -->
+          <div id="weatherResult">
+            <p class="text-muted">
+              <i class="bi bi-cloud-sun fs-1 d-block mb-2"></i>
+              Search for a city to see its weather.
+            </p>
+          </div>
+
+          <!-- FAVOURITE BUTTON -->
+          <button id="favouriteBtn" class="btn btn-success mt-3" disabled>
+            <i class="bi bi-heart-fill"></i> Add to Favourites
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVOURITES AND HISTORY -->
+    <div class="row g-4">
+      <!-- FAVOURITE CITIES -->
+      <div class="col-12 col-lg-6" id="favourites">
+        <section class="extra-section card shadow-sm border-0 rounded-4 h-100">
+          <div class="card-body p-3 p-md-4">
+            <h3 class="card-title fw-bold mb-2">
+              <i class="bi bi-heart-fill text-danger"></i>
+              My Favourite Cities
+            </h3>
+
+            <p class="text-muted">
+              Quickly check the weather of your saved cities.
+            </p>
+
+            <div class="input-group mb-3">
+              <span class="input-group-text">
+                <i class="bi bi-search"></i>
+              </span>
+              <input
+                type="text"
+                id="favouriteFilter"
+                class="form-control filter-input"
+                placeholder="Filter favourite cities..."
+              />
+            </div>
+
+            <div id="favouriteList"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SEARCH HISTORY -->
+      <div class="col-12 col-lg-6" id="history">
+        <section class="extra-section card shadow-sm border-0 rounded-4 h-100">
+          <div class="card-body p-3 p-md-4">
+            <h3 class="card-title fw-bold mb-2">
+              <i class="bi bi-clock-history text-primary"></i>
+              Recently Searched Cities
+            </h3>
+
+            <p class="text-muted">
+              Your recently searched city list.
+            </p>
+
+            <div class="input-group mb-3">
+              <span class="input-group-text">
+                <i class="bi bi-search"></i>
+              </span>
+              <input
+                type="text"
+                id="historyFilter"
+                class="form-control filter-input"
+                placeholder="Filter search history..."
+              />
+            </div>
+
+            <div id="historyList"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="footer-content row g-4 py-5">
+        <div class="footer-about col-12 col-md-6 col-lg-4">
+          <h2 class="fw-bold">
+            <i class="bi bi-cloud-sun-fill"></i> WeatherNow
+          </h2>
+          <p>
+            Your simple and reliable weather information platform.
+            Stay updated with the latest weather conditions.
+          </p>
+        </div>
+
+        <div class="footer-navigation col-12 col-md-6 col-lg-4">
+          <h3 class="fw-bold mb-3">Quick Links</h3>
+          <div class="d-flex flex-column gap-2">
+            <a href="#home">Home</a>
+            <a href="#weather">Weather</a>
+            <a href="#favourites">Favourites</a>
+            <a href="#history">History</a>
+            <a href="#" id="footerLogoutBtn">Logout</a>
+          </div>
+        </div>
+
+        <div class="footer-info col-12 col-md-6 col-lg-4">
+          <h3 class="fw-bold mb-3">About</h3>
+          <p><i class="bi bi-cloud-check"></i> Easy Weather Updates</p>
+          <p><i class="bi bi-geo-alt"></i> City Weather Search</p>
+          <p><i class="bi bi-heart"></i> Favourite Cities</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center py-3">
+        <p class="mb-1">WeatherNow &copy; 2026. All Rights Reserved.</p>
+        <p class="mb-0">Stay Safe. Stay Updated.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT FILES -->
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- BOOTSTRAP JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
