@@ -10,6 +10,12 @@ The application also includes user login, signup, password reset, favourite citi
 
 Weather information is retrieved using the Open-Meteo API.
 
+## Live Demo
+
+Visit the WeatherNow application:
+
+https://madhumitha-muniraj.github.io/WeatherNow/
+
 ## 🚀 Technologies Used
 
 - HTML5
@@ -163,6 +169,7 @@ The main objective of this project is to develop a responsive weather applicatio
 **Project Name:** WeatherNow – Weather Forecast Application
 
 **Developed Using:** HTML, CSS, Bootstrap 5, and JavaScript.
+
 
 
 ---
