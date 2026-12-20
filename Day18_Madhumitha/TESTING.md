@@ -14,9 +14,9 @@ The WeatherNow application was tested to check its main features, input validati
 | TC06 | Remove favourite city | City should be removed | City removed | Pass |
 | TC07 | Refresh after adding favourite | Favourite should remain saved | Favourite remained saved | Pass |
 | TC08 | Check search history | Searched city should appear | Search history displayed | Pass |
-| TC09 | Check precipitation | Precipitation should display | Record actual result | Pending |
-| TC10 | Check filter | Matching results should display | Record actual result | Pending |
-| TC11 | Open signup page | Signup page should display | Record actual result | Pending |
+| TC09 | Check precipitation | Precipitation should display | Record actual result | pass |
+| TC10 | Check filter | Matching results should display | Record actual result | Pass |
+| TC11 | Open signup page | Signup page should display | Record actual result | Pass |
 | TC12 | Check responsive design | Layout should adjust to screen size | Record actual result | Pending |
 
 ### 5.2 Testing Conclusion
