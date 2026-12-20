@@ -60,4 +60,4 @@ The Lighthouse report was reviewed to check accessibility, performance and best 
 
 ### Lighthouse Screenshot
 
-![Lighthouse Report](Screenshots/lighthouse-report.png)
+![Lighthouse Report](Screenshots/lighthouse-report%20.png)
