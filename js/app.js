@@ -243,6 +243,21 @@ cityInput.addEventListener("keydown", function (event) {
 });
 
 
+ // =====================================
+ // REUSABLE CITY FILTER FUNCTION
+ // =====================================
+
+function filterCitiesByName(cities, searchText) {
+    const filterText = searchText.toLowerCase().trim();
+
+    return cities.filter(city =>
+        city &&
+        typeof city.name === "string" &&
+        city.name.toLowerCase().includes(filterText)
+    );
+}
+
+
 // =====================================
 // 8. DISPLAY FAVOURITES
 // =====================================
@@ -252,14 +267,10 @@ function displayFavourites() {
 
     favouriteList.innerHTML = "";
 
-    const filterText =
-        favouriteFilter.value.toLowerCase().trim();
-
-    const filteredFavourites = favourites.filter(city =>
-        city &&
-        typeof city.name === "string" &&
-        city.name.toLowerCase().includes(filterText)
-    );
+    const filteredFavourites = filterCitiesByName(
+    favourites,
+    favouriteFilter.value
+);
 
     if (filteredFavourites.length === 0) {
         favouriteList.textContent =
@@ -315,14 +326,10 @@ function displaySearchHistory() {
 
     historyList.innerHTML = "";
 
-    const filterText =
-        historyFilter.value.toLowerCase().trim();
-
-    const filteredHistory = history.filter(city =>
-        city &&
-        typeof city.name === "string" &&
-        city.name.toLowerCase().includes(filterText)
-    );
+   const filteredHistory = filterCitiesByName(
+    history,
+    historyFilter.value
+);
 
     if (filteredHistory.length === 0) {
         historyList.textContent =
