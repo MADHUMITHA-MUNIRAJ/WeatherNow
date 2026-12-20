@@ -1,0 +1,32 @@
+WeatherNow/
+│
+├── index.html
+├── login.html
+├── signup.html
+├── forgot-password.html
+│
+├── css/
+│   ├── style.css
+│   ├── responsive.css
+│   └── login.css
+│
+├── js/
+│   ├── app.js
+│   ├── api.js
+│   ├── storage.js
+│   ├── login.js
+│   ├── signup.js
+│   └── forgot-password.js
+│
+├── docs/
+│   ├── wireframe.md
+│   └── folder-structure.txt
+│
+├── screenshots/
+│   ├── login-page.png
+│   ├── weather-check.png
+│   └── favourite-history.png
+│
+├── README.md
+├── TODO.md
+└── .gitignore
