@@ -36,14 +36,6 @@ All planned MVP features have been completed and checked. No new major features 
 
 ## Application Screenshots
 
-### 1. Login Page
-
-![WeatherNow Login Page](screenshots/login.png)
-
-### 2. Weather Dashboard
-
-![WeatherNow Dashboard](screenshots/dashboard.png)
-
-### 3. Favourite Cities
-
-![WeatherNow Favourite Cities](screenshots/favourites.png)
+![Login Page](Screenshots/login.png)
+![Dashboard](Screenshots/dashboard.png)
+![Favourite Cities](Screenshots/favourites.png)
