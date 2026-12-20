@@ -39,3 +39,25 @@ All planned MVP features have been completed and checked. No new major features 
 ![Login Page](Screenshots/login.png)
 ![Dashboard](Screenshots/dashboard.png)
 ![Favourite Cities](Screenshots/favourites.png)
+
+## Lighthouse Report
+
+The WeatherNow application was tested using Google Chrome Lighthouse.
+
+| Category | Score |
+|---|---:|
+| Performance | 100 |
+| Accessibility | 95 |
+| Best Practices | 96 |
+
+### Accessibility Result
+
+The application achieved an Accessibility score of 95, which is higher than the required minimum score of 85.
+
+### Improvements and Fixes
+
+The Lighthouse report was reviewed to check accessibility, performance and best practices. Any issues identified during the audit should be corrected and tested again. The final Accessibility score was 95.
+
+### Lighthouse Screenshot
+
+![Lighthouse Report](Screenshots/Day18_Madhumitha/lighthouse-report.png)
