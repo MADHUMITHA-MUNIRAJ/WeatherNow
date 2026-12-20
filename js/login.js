@@ -14,10 +14,10 @@ const errorMessage = document.getElementById("errorMessage");
 // =====================================
 
 togglePassword.addEventListener("click", function () {
-    const hidden = passwordInput.type === "password";
+  const hidden = passwordInput.type === "password";
 
-    passwordInput.type = hidden ? "text" : "password";
-    togglePassword.textContent = hidden ? "Hide" : "Show";
+  passwordInput.type = hidden ? "text" : "password";
+  togglePassword.textContent = hidden ? "Hide" : "Show";
 });
 
 // =====================================
@@ -25,57 +25,62 @@ togglePassword.addEventListener("click", function () {
 // =====================================
 
 loginForm.addEventListener("submit", function (event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    const email = emailInput.value.trim().toLowerCase();
-    const password = passwordInput.value;
+  const email = emailInput.value.trim().toLowerCase();
+  const password = passwordInput.value;
 
-    errorMessage.textContent = "";
+  errorMessage.textContent = "";
 
-    if (!email || !password) {
-        errorMessage.textContent = "Please fill in all fields.";
-        return;
-    }
+  if (!email) {
+    errorMessage.textContent = "Please enter your email address.";
+    return;
+  }
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!password) {
+    errorMessage.textContent = "Please enter your password.";
+    return;
+  }
 
-    if (!emailPattern.test(email)) {
-        errorMessage.textContent = "Please enter a valid email.";
-        return;
-    }
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (password.length < 6) {
-        errorMessage.textContent =
-            "Password must have at least 6 characters.";
-        return;
-    }
+  if (!emailPattern.test(email)) {
+    errorMessage.textContent = "Please enter a valid email.";
+    return;
+  }
 
-    const users = JSON.parse(
-        localStorage.getItem("weatherUsers") || "[]"
-    );
+  if (password.length < 6) {
+    errorMessage.textContent =
+      "Password must have at least 6 characters.";
+    return;
+  }
 
-    const user = users.find(item =>
-        item.email === email && item.password === password
-    );
+  const users = JSON.parse(
+    localStorage.getItem("weatherUsers") || "[]"
+  );
 
-    if (!user) {
-        errorMessage.textContent =
-            "Invalid email or password. Please sign up first.";
-        return;
-    }
+  const user = users.find(
+    (item) => item.email === email && item.password === password
+  );
 
-    // Clear previous login
-    localStorage.removeItem("isLoggedIn");
-    sessionStorage.removeItem("isLoggedIn");
+  if (!user) {
+    errorMessage.textContent =
+      "Invalid email or password. Please sign up first.";
+    return;
+  }
 
-    // Save login based on Remember Me
-    if (rememberMe.checked) {
-        localStorage.setItem("isLoggedIn", "true");
-        localStorage.setItem("loggedInEmail", email);
-    } else {
-        sessionStorage.setItem("isLoggedIn", "true");
-        sessionStorage.setItem("loggedInEmail", email);
-    }
+  // Clear previous login
+  localStorage.removeItem("isLoggedIn");
+  sessionStorage.removeItem("isLoggedIn");
 
-    window.location.replace("index.html");
+  // Save login based on Remember Me
+  if (rememberMe.checked) {
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("loggedInEmail", email);
+  } else {
+    sessionStorage.setItem("isLoggedIn", "true");
+    sessionStorage.setItem("loggedInEmail", email);
+  }
+
+  window.location.replace("index.html");
 });
